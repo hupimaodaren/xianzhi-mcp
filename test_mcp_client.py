@@ -42,7 +42,7 @@ async def main():
             result = await session.call_tool("xianzhi_stats")
             stats = json.loads(result.content[0].text)
             print(f"   {stats['total_books']} 书 / {stats['total_articles']} 篇 / {stats['total_chars']:,} 字")
-            assert stats["total_articles"] == 38978
+            assert stats["total_articles"] == 148044
 
             # call search
             print("\n✅ xianzhi_search('丝绸之路'):")

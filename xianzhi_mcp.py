@@ -1,5 +1,5 @@
 """
-西安地方志知识库 MCP Server
+陕西·西安地方志知识库 MCP Server
 ============================
 为各种 Agent/Harness 提供结构化的地方志全文检索接口。
 
@@ -176,7 +176,7 @@ class DBHandle:
     # -- 基础查询 --------------------------------------------------------
 
     def list_categories(self) -> list[dict[str, Any]]:
-        """返回 6 大分类及统计。"""
+        """返回三大板块 24 个子分类及统计。"""
         if self.format == 2:
             chars = self._ensure_chars()
             cur = self.conn.execute(
@@ -682,7 +682,7 @@ def _build_snippet(body: str, query: str, window: int = 60) -> str:
 mcp = MCPServer(
     name="xianzhi-knowledge-base",
     version="0.1.0",
-    description="西安地方志全文知识库 MCP Server，覆盖 81 部书 / 38978 篇 / 约 6670 万字",
+    description="陕西·西安地方志全文知识库 MCP Server，覆盖 371 部书 / 148,044 篇 / 约 3.45 亿字（三大板块 24 个子栏目）",
 )
 
 _db: DBHandle | None = None
@@ -699,7 +699,7 @@ def _get_db() -> DBHandle:
 
 @mcp.tool()
 def xianzhi_stats() -> dict[str, Any]:
-    """获取全库统计：书/篇/字数总量、六大分类分布、分类排序。
+    """获取全库统计：书/篇/字数总量、三大板块 24 个子分类分布、分类排序。
 
     Agent 调用建议：在探索知识库时先调用此工具了解全貌。
     """
@@ -708,7 +708,7 @@ def xianzhi_stats() -> dict[str, Any]:
 
 @mcp.tool()
 def xianzhi_list_categories() -> list[dict[str, Any]]:
-    """列出六大分类及其书目数、篇数、总字数。
+    """列出三大板块 24 个子分类及其书目数、篇数、总字数。
 
     Agent 调用建议：导航起点，选定分类后用 xianzhi_list_books。
     """

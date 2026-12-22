@@ -1,9 +1,9 @@
-# 西安地方志 MCP Server
+# 陕西·西安地方志 MCP Server
 
 [![Release](https://img.shields.io/github/v/release/hupimaodaren/xianzhi-mcp)](https://github.com/hupimaodaren/xianzhi-mcp/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-把西安地方志 App 自带的 **6670 万字**全文知识库接入你的 Agent（WorkBuddy / DeepSeek Harness / Trae / Claude Desktop / Cursor / Windsurf 等）。
+把陕西·西安地方志 App 自带的 **3.45 亿字**（**371 部 / 148,044 篇**）全文知识库接入你的 Agent（WorkBuddy / DeepSeek Harness / Trae / Claude Desktop / Cursor / Windsurf 等）。
 
 **全离线运行，不需要联网，不需要 API Key。**
 
@@ -15,11 +15,11 @@
 
 ### 方式 A：从本仓库下载（推荐单独使用 MCP 的用户）
 
-在 [Releases](https://github.com/hupimaodaren/xianzhi-mcp/releases) 下载 **`xianzhi.db`**（v0.1.1 起为 v2 压缩版，**60.7 MB**，文字版），放到 `xianzhi-mcp.exe` **同级目录**即可被自动发现。
+在 [Releases](https://github.com/hupimaodaren/xianzhi-mcp/releases) 下载 **`xianzhi.db`**（v0.2.0 起为 v2 压缩版，**282.9 MB**），放到 `xianzhi-mcp.exe` **同级目录**即可被自动发现。
 
-> 该库由 [西安地方志 App](https://github.com/hupimaodaren/xianzhi-app) 的公开数据整理而成：38,978 篇 / 66,343,013 字，来源为政府公开信息（xadfz.xa.gov.cn）。
+> 该库整合了原西安地方志库与全省地方志数据：**371 部 / 148,044 篇 / 345,089,894 字**（约 3.45 亿字），涵盖三大板块 24 个子栏目（西安市 92 部 / 陕西省 113 部 / 其他市县 166 部），来源为政府公开信息与地方志馆藏数据。
 >
-> 下载校验（SHA256，v0.1.1）：`xianzhi.db` = `490cc846941ede592ad87c250146c16e3b0abfc4756401f220f2229d5af3b983`；`xianzhi-mcp.exe` = `ce3f07fb2eecccaa5ac80f482a0362bf054a601d79471d1f3f85f8db2f4bbc9d`。
+> 下载校验（SHA256，v0.2.0）：`xianzhi.db` = `a447972548c91ea090d69560608e4b2d64c14c2235bb871ade6446c011694219`；`xianzhi-mcp.exe` 兼容旧版 v0.1.1（`ce3f07fb2eecccaa5ac80f482a0362bf054a601d79471d1f3f85f8db2f4bbc9d`）。
 
 ### 方式 B：用西安地方志 Windows 版自带的数据库
 
@@ -37,8 +37,8 @@
 | | 本仓库下载 | App Windows 版自带 |
 |---|---|---|
 | 文件 | `xianzhi.db`（文字版） | `xianzhi.db`（文字版）/ `xianzhi_img.db`（图文版） |
-| 篇数 | 38,978 | 38,978（两版相同） |
-| 字数 | 66,343,013 | 66,343,013 / 66,662,453 |
+| 篇数 | 148,044 | 148,044（两版相同） |
+| 字数 | 345,089,894 | 345,089,894 |
 | 适合 | 只想让 Agent 检索，不装 App | 已装 App，或需要配图版 |
 
 > **优先图文版**：目录中同时存在 `xianzhi_img.db` 与 `xianzhi.db` 时，自动选图文版（字数更多）。
@@ -194,7 +194,7 @@ Settings → MCP Servers → Add Server：
 | 工具 | 作用 |
 |------|------|
 | `xianzhi_stats` | 知识库全貌（几本书、多少篇、总字数） |
-| `xianzhi_list_categories` | 六大分类（西安市志 / 区县志鉴 / 专业志·部门志 / 西安年鉴 / 地情丛书 / 旧志整理） |
+| `xianzhi_list_categories` | 三大板块 24 个子分类（西安市 / 陕西省 / 其他市县） |
 | `xianzhi_list_books` | 列出书目，可按分类过滤 |
 | `xianzhi_get_book_toc` | 某书目录树（卷次 → path → 篇目） |
 | `xianzhi_search` | 全文检索（关键词，精确子串匹配，标题命中优先） |
